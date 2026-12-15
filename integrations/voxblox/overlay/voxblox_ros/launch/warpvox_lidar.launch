@@ -1,0 +1,33 @@
+<launch>
+  <!-- Voxblox server for the LiDAR example (scripts/run_lidar.sh): the scans of a bag are fused along a
+       trajectory through the build_from_trajectory service. -->
+  <arg name="voxel_size" default="0.25"/>
+  <arg name="max_ray_length_m" default="25.0"/>
+  <arg name="output_mesh_filename" default="mesh_output.ply"/>
+
+  <node name="voxblox_node" pkg="voxblox_ros" type="tsdf_server" output="screen" args="-alsologtostderr" clear_params="true">
+    <remap from="pointcloud" to="/velodyne_points"/>
+    <param name="tsdf_voxel_size" value="$(arg voxel_size)"/>
+    <param name="tsdf_voxels_per_side" value="16"/>
+    <param name="tsdf_truncation_distance" value="$(eval 4 * arg('voxel_size'))"/>
+    <param name="max_ray_length_m" value="$(arg max_ray_length_m)"/>
+    <param name="min_ray_length_m" value="0.1"/>
+    <param name="method" value="fast"/>
+    <param name="use_const_weight" value="true"/>
+    <param name="use_weight_dropoff" value="true"/>
+    <param name="voxel_carving_enabled" value="true"/>
+    <param name="allow_clear" value="true"/>
+    <param name="max_weight" value="10000.0"/>
+    <param name="use_tf_transforms" value="true"/>
+    <param name="enable_icp" value="false"/>
+    <param name="use_sim_time" value="true"/>
+    <param name="verbose" value="true"/>
+    <param name="update_mesh_every_n_sec" value="1.0"/>
+    <param name="min_time_between_msgs_sec" value="0.0"/>
+    <param name="publish_tsdf_map" value="true"/>
+    <param name="publish_pointclouds" value="false"/>
+    <param name="publish_mesh" value="false"/>
+    <param name="color_mode" value="normals"/>
+    <param name="mesh_filename" value="$(arg output_mesh_filename)"/>
+  </node>
+</launch>

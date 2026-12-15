@@ -57,7 +57,7 @@ stage() { $STAGE_EXEC "$STAGE_SETUP; export OMP_NUM_THREADS=$THREADS; $1${OWNER:
 call() { vox "rosservice call /voxblox_node/$1 $2" >/dev/null; }
 max_t() { awk '!/^#/ && NF>=2 {if (!s || $1>m) m=$1; s=1} END {if (s) printf "%.9f", m}' "$1"; }
 after() { awk -v t="$2" '!/^#/ && NF>=2 && $1>t' "$1"; }
-seconds() { date +%s.%N; }
+seconds() { cut -d" " -f1 /proc/uptime; }   # monotonic
 
 DEPTH_INFO="${DEPTH%/*}/camera_info"; COLOR_INFO="${COLOR%/*}/camera_info"
 [[ $COLOR == */compressed ]] && COLOR_INFO="${COLOR%/*/*}/camera_info"
@@ -84,7 +84,7 @@ echo "loop events: $([[ -n "$FOLLOW" ]] && echo "as reported by process $FOLLOW"
 
 # Voxblox server.
 stop() { vox "rosnode kill /voxblox_node >/dev/null 2>&1; pkill -f '[r]oslaunch .*$(basename "$LAUNCH")' >/dev/null 2>&1; printf 'y\n' | rosnode cleanup >/dev/null 2>&1" >/dev/null 2>&1 || true
-         [[ -n "${SERVER:-}" ]] && kill "$SERVER" 2>/dev/null; rm -f "$OUT/cache/kf_rgbd.cache"; }
+         [[ -z "${SERVER:-}" ]] || kill "$SERVER" 2>/dev/null || true; rm -f "$OUT/cache/kf_rgbd.cache"; }
 stop; SERVER=""
 vox "exec roslaunch $(map "$LAUNCH") voxel_size:=$VOXEL sensor_frame:=$FRAME output_mesh_filename:=$(map "$LIVE") max_ray_length_m:=$MAX_RAY" \
   > "$OUT/live/voxblox.log" 2>&1 &

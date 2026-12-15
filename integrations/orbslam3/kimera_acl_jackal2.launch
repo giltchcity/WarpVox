@@ -1,0 +1,24 @@
+<launch>
+  <!-- ORB-SLAM3 (RGB-D inertial, orb_slam3_ros) on Kimera-Multi 12_07 acl_jackal2, without viewers.
+       The launch ends when the bag has been played. -->
+  <arg name="bag_file"/>
+  <arg name="settings_file" default="$(dirname)/kimera_acl_jackal2.yaml"/>
+  <param name="use_sim_time" value="true"/>
+
+  <node name="image_republisher" pkg="image_transport" type="republish"
+        args="compressed in:=/acl_jackal2/forward/color/image_raw raw out:=/acl_jackal2/forward/color/image_raw_uncompressed"/>
+
+  <node name="orb_slam3" pkg="orb_slam3_ros" type="ros_rgbd_inertial" output="screen">
+    <remap from="/camera/rgb/image_raw"              to="/acl_jackal2/forward/color/image_raw_uncompressed"/>
+    <remap from="/camera/depth_registered/image_raw" to="/acl_jackal2/forward/depth/image_rect_raw"/>
+    <remap from="/imu"                               to="/acl_jackal2/forward/imu"/>
+    <param name="voc_file"        type="string" value="$(find orb_slam3_ros)/orb_slam3/Vocabulary/ORBvoc.txt.bin"/>
+    <param name="settings_file"   type="string" value="$(arg settings_file)"/>
+    <param name="world_frame_id"  type="string" value="world"/>
+    <param name="cam_frame_id"    type="string" value="acl_jackal2/forward_color_optical_frame"/>
+    <param name="imu_frame_id"    type="string" value="acl_jackal2/forward_imu_optical_frame"/>
+    <param name="enable_pangolin" type="bool"   value="false"/>
+  </node>
+
+  <node pkg="rosbag" type="play" name="rosbag_play" args="--clock -d 3 $(arg bag_file)" required="true"/>
+</launch>

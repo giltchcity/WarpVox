@@ -2089,7 +2089,6 @@ bool TsdfServer::buildTsdfFromBagInterp(
     return false;
   }
 
-  const double pose_span_tol = 1e-3;  // exact-match tolerance of Voxblox's transform lookup
   const double view_margin_sec = 0.2;
   // The bag view is selected in record time, the trajectory is in header time.
   double bag_to_header_time_offset_sec = 0.0;
@@ -2150,10 +2149,11 @@ bool TsdfServer::buildTsdfFromBagInterp(
       pose_idx++;
     }
 
-    // Every cloud inside the trajectory span is integrated with the pose interpolated between its two neighbouring
-    // poses, as Voxblox does for TF poses; a cloud outside the span has no pose and is skipped.
-    if ((trajectory.front().timestamp - t_pc).toSec() > pose_span_tol ||
-        (t_pc - trajectory.back().timestamp).toSec() > pose_span_tol) {
+    // A cloud is integrated when one of its two neighbouring trajectory poses is within 0.1 s, with the pose
+    // interpolated between them; the other clouds are skipped.
+    const double time_tol = 0.1;
+    if (std::abs((t_pc - trajectory[pose_idx].timestamp).toSec()) > time_tol &&
+        std::abs((t_pc - trajectory[pose_idx + 1].timestamp).toSec()) > time_tol) {
       continue;
     }
 
