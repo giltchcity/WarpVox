@@ -1,0 +1,43 @@
+# Build products
+build/
+build_*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.so
+*.a
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Experimental data and generated geometry
+*.bag
+*.ply
+*.pcd
+*.tsdf
+*.npz
+*.npy
+*.bin
+*.log
+*.png
+*.jpg
+*.mp4
+
+# Large raw/intermediate tables are not source records
+optimized_points_final.txt
+optimization_data.txt
+voxblox_*contributors*.tsv
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+*~
+
+# Local settings and outputs
+warpvox.env
+out/
