@@ -158,9 +158,6 @@ directly). All options: `scripts/run_continuous.sh --help`.
 # F-score at 10 / 25 / 50 cm and Chamfer distance against a ground-truth cloud (Open3D, NumPy, SciPy)
 python3 evaluation/eval_surface.py MESH GT_CLOUD ALIGNMENT \
     [--gt-traj GT.csv --start T0 --end T1 --range 5.0] [--csv OUT.csv]
-
-# Transform from the map frame to the ground-truth frame (RANSAC similarity fit of the trajectory to GT.csv)
-python3 evaluation/align_to_gt.py TRAJECTORY GT.csv ALIGNMENT
 ```
 
 `ALIGNMENT` is the 4x4 transform from the map frame to the ground-truth frame
