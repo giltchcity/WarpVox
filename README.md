@@ -162,9 +162,6 @@ python3 evaluation/eval_surface.py MESH GT_CLOUD ALIGNMENT \
 # Transform from the map frame to the ground-truth frame (RANSAC similarity fit of the trajectory to GT.csv)
 python3 evaluation/align_to_gt.py TRAJECTORY GT.csv ALIGNMENT
 
-# Volumetric agreement of two TSDFs on the same grid, voxels matched within one voxel spacing
-cmake -S evaluation -B build/evaluation && cmake --build build/evaluation
-build/evaluation/tsdf_volume_eval REFERENCE.tsdf CANDIDATE.tsdf [OUT.csv]
 ```
 
 `ALIGNMENT` is the 4x4 transform from the map frame to the ground-truth frame
@@ -178,7 +175,7 @@ src/                   Stages 1-4: association, corrected targets, proxy ARAP, T
 scripts/               build, single correction, continuous, live and LiDAR operation, evaluation
 integrations/voxblox   Voxblox overlay (keyframe cache, map services)
 integrations/orbslam3  ORB-SLAM3 patch (trajectory before and after every loop closure)
-evaluation/            surface and volumetric metrics
+evaluation/            F-score and Chamfer distance, alignment to the ground truth
 examples/              loop trajectories of a Kimera-Multi sequence and of a KITTI drive
 docs/METHOD_MAP.md     Method section to code
 ```
