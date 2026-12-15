@@ -161,7 +161,6 @@ python3 evaluation/eval_surface.py MESH GT_CLOUD ALIGNMENT \
 
 # Transform from the map frame to the ground-truth frame (RANSAC similarity fit of the trajectory to GT.csv)
 python3 evaluation/align_to_gt.py TRAJECTORY GT.csv ALIGNMENT
-
 ```
 
 `ALIGNMENT` is the 4x4 transform from the map frame to the ground-truth frame
